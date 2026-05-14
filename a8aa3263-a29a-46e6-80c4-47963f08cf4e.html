@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutMoney News - Notícias de Futebol, Mercado da Bola e Resultados Ao Vivo</title>
+    <meta name="description" content="FutMoney News: Portal de notícias de futebol com as últimas transferências, resultados ao vivo, polêmicas e análises do mundo do futebol. Notícias virais atualizadas 24h.">
+    <meta name="keywords" content="futebol, notícias futebol, mercado da bola, resultados ao vivo, transferências, campeonatos, jogos de hoje">
+    <meta property="og:title" content="FutMoney News - Notícias de Futebol 24h">
+    <meta property="og:description" content="As notícias mais quentes do futebol mundial em tempo real">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://picsum.photos/1200/630?random=1">
+    <meta property="og:url" content="https://futmoneynews.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@futmoneynews">
+    <meta name="twitter:title" content="FutMoney News - Notícias de Futebol">
+    <meta name="twitter:description" content="As notícias mais quentes do futebol mundial em tempo real">
+    <meta name="twitter:image" content="https://picsum.photos/1200/630?random=1">
+    <link rel="icon" type="image/x-icon" href="https://picsum.photos/32?random=100">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0a0a0a",
+                        secondary: "#111111",
+                        accent: "#00ff00",
+                        "accent-light": "#33ff33",
+                        "accent-dark": "#00cc00",
+                        "card-bg": "#1a1a1a",
+                        "text-primary": "#f0f0f0",
+                        "text-secondary": "#b0b0b0"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        'heading': ['Montserrat', 'Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                        'slide-in': 'slideIn 0.5s ease-out'
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+        }
+        .sticky-ad {
+            position: sticky;
+            top: 80px;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 255, 0, 0.1);
+        }
+        .infinite-scroll-loader {
+            display: none;
+        }
+        .infinite-scroll-loader.active {
+            display: block;
+        }
+        .trending-badge {
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+            color: #000;
+            font-weight: bold;
+        }
+        .live-indicator {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .share-buttons {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            z-index: 100;
+        }
+        .notification-bell {
+            animation: ring 2s infinite;
+        }
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+            20%, 40%, 60%, 80% { transform: rotate(10deg); }
+        }
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: #00ff00;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        .ad-container {
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #222;
+            border: 1px dashed #444;
+            color: #666;
+            font-size: 14px;
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .video-thumbnail:hover .play-button {
+            transform: scale(1.1);
+        }
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-primary text-text-primary">
+    <!-- Google AdSense Top Banner -->
+    <div class="ad-container w-full h-[90px] md:h-[100px] bg-secondary border-b border-gray-800">
+        <div class="text-center text-text-secondary">
+            <i class="fas fa-ad text-accent mr-2"></i>
+            Espaço para Google AdSense (728x90)
+            <div class="text-xs mt-1">Anúncio - FutMoney News</div>
+        </div>
+    </div>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Floating Share Buttons -->
+    <div class="share-buttons hidden md:flex flex-col gap-3">
+        <button class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition" title="Compartilhar no Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </button>
+        <button class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-800 transition" title="Compartilhar no X">
+            <i class="fab fa-twitter"></i>
+        </button>
+        <button class="w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center hover:bg-green-700 transition" title="Compartilhar no WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700 transition" title="Compartilhar no Instagram">
+            <i class="fab fa-instagram"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-primary border-b border-gray-800 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold font-heading">
+                        <span class="text-accent">FUT</span><span class="text-white">MONEY</span>
+                        <span class="text-sm font-normal text-text-secondary ml-2">NEWS</span>
+                    </div>
+                    <div class="ml-3 text-xs px-2 py-1 trending-badge rounded-full">AO VIVO</div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:block">
+                    <ul id="main-nav" class="flex space-x-6"></ul>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button id="notificationBtn" class="relative text-text-secondary hover:text-accent transition">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    <button id="searchBtn" class="text-text-secondary hover:text-accent transition">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button id="themeToggle" class="text-text-secondary hover:text-accent transition">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden text-text-secondary hover:text-accent transition">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-secondary z-50 p-6 md:hidden">
+        <div class="flex justify-between items-center mb-8">
+            <div class="text-xl font-bold">
+                <span class="text-accent">FUT</span><span class="text-white">MONEY</span>
+            </div>
+            <button id="closeMobileMenu" class="text-text-secondary hover:text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <ul id="mobile-nav" class="space-y-4"></ul>
+        <div class="mt-8 pt-8 border-t border-gray-800">
+            <div class="text-text-secondary text-sm mb-4">Siga-nos</div>
+            <div class="flex space-x-4">
+                <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-facebook text-xl"></i></a>
+                <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-youtube text-xl"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Featured News Banner -->
+        <section class="mb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Featured News -->
+                <div class="lg:col-span-2">
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img src="https://picsum.photos/800/500?random=2" alt="Notícia em destaque: Jogo decisivo da Champions League" class="w-full h-64 md:h-96 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                            <div class="flex items-center mb-2">
+                                <span class="px-3 py-1 bg-accent text-black text-xs font-bold rounded-full">DESTAQUE</span>
+                                <span class="ml-3 text-text-secondary text-sm"><i class="far fa-clock mr-1"></i> Há 2 horas</span>
+                            </div>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">Champions League: Decisão histórica define finalistas</h1>
+                            <p class="text-text-secondary mb-4">Análise completa do jogo que definiu os finalistas da maior competição europeia. Veja os lances polêmicos e as atuações decisivas.</p>
+                            <div class="flex items-center">
+                                <div class="flex items-center text-text-secondary text-sm">
+                                    <i class="far fa-eye mr-1"></i> 15.4K visualizações
+                                    <i class="far fa-comment ml-4 mr-1"></i> 342 comentários
+                                    <i class="far fa-clock ml-4 mr-1"></i> 5 min de leitura
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Featured News -->
+                <div class="space-y-6">
+                    <div id="side-featured-news"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google AdSense Middle Banner -->
+        <div class="ad-container w-full h-[250px] my-10 rounded-lg">
+            <div class="text-center text-text-secondary">
+                <i class="fas fa-ad text-accent text-2xl mb-3"></i>
+                <div>Espaço para Google AdSense (970x250)</div>
+                <div class="text-xs mt-2">Anúncio - Patrocinador Oficial</div>
+            </div>
+        </div>
+
+        <!-- News Sections Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Latest News -->
+            <div class="lg:col-span-2">
+                <!-- Latest News -->
+                <section class="mb-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold flex items-center">
+                            <i class="fas fa-bolt text-accent mr-3"></i> Últimas Notícias
+                        </h2>
+                        <a href="#" class="text-accent hover:text-accent-light text-sm font-medium">Ver todas <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                    <div id="latest-news" class="space-y-6"></div>
+                    <div class="mt-8 text-center">
+                        <button id="loadMoreNews" class="px-6 py-3 bg-card-bg border border-gray-800 rounded-lg hover:bg-gray-800 hover:border-accent transition">
+                            <i class="fas fa-sync-alt mr-2"></i> Carregar mais notícias
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Google AdSense In-Article -->
+                <div class="ad-container w-full h-[250px] my-10 rounded-lg">
+                    <div class="text-center text-text-secondary">
+                        <i class="fas fa-ad text-accent text-2xl mb-3"></i>
+                        <div>Espaço para Google AdSense (300x250)</div>
+                        <div class="text-xs mt-2">Anúncio - Dentro do Artigo</div>
+                    </div>
+                </div>
+
+                <!-- Transfer Market -->
+                <section class="mb-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold flex items-center">
+                            <i class="fas fa-exchange-alt text-accent mr-3"></i> Mercado da Bola
+                        </h2>
+                        <a href="#" class="text-accent hover:text-accent-light text-sm font-medium">Ver todas <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                    <div id="transfer-market" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="space-y-8">
+                <!-- Live Scores -->
+                <section class="bg-card-bg rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-red-500 rounded-full mr-2 live-indicator"></span>
+                        Jogos de Hoje
+                    </h3>
+                    <div id="live-scores"></div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <a href="#" class="text-accent hover:text-accent-light text-sm font-medium flex items-center">
+                            <i class="fas fa-calendar-alt mr-2"></i> Calendário Completo
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Sticky Ad Sidebar -->
+                <div class="sticky-ad top-24">
+                    <div class="ad-container w-full h-[600px] rounded-lg">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-ad text-accent text-2xl mb-3"></i>
+                            <div>Espaço para Google AdSense (300x600)</div>
+                            <div class="text-xs mt-2">Anúncio Sticky - Lateral</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending News -->
+                <section class="bg-card-bg rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-fire text-accent mr-2"></i> Notícias Virais
+                    </h3>
+                    <div id="trending-news"></div>
+                </section>
+
+                <!-- Top Scorers -->
+                <section class="bg-card-bg rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4">Artilheiros</h3>
+                    <div id="top-scorers"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Additional Sections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+            <!-- Football Controversies -->
+            <section>
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-exclamation-triangle text-accent mr-2"></i> Polêmicas
+                </h3>
+                <div id="controversies"></div>
+            </section>
+
+            <!-- Memes & Curiosities -->
+            <section>
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-laugh text-accent mr-2"></i> Memes & Curiosidades
+                </h3>
+                <div id="memes"></div>
+            </section>
+
+            <!-- Videos -->
+            <section>
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-play-circle text-accent mr-2"></i> Vídeos
+                </h3>
+                <div id="videos"></div>
+            </section>
+        </div>
+
+        <!-- Google AdSense Bottom Banner -->
+        <div class="ad-container w-full h-[250px] my-12 rounded-lg">
+            <div class="text-center text-text-secondary">
+                <i class="fas fa-ad text-accent text-2xl mb-3"></i>
+                <div>Espaço para Google AdSense (728x250)</div>
+                <div class="text-xs mt-2">Anúncio - Recomendação de Conteúdo</div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <section class="mt-12 bg-card-bg rounded-xl p-6">
+            <h3 class="text-2xl font-bold mb-6">Comentários <span class="text-text-secondary text-lg">(342)</span></h3>
+            <div id="comments-section"></div>
+            <div class="mt-6">
+                <textarea placeholder="Adicione seu comentário..." class="w-full bg-secondary border border-gray-800 rounded-lg p-4 text-text-primary placeholder-text-secondary focus:outline-none focus:border-accent" rows="4"></textarea>
+                <div class="flex justify-between items-center mt-4">
+                    <div class="text-text-secondary text-sm">
+                        <i class="fas fa-info-circle mr-1"></i> Comentários são moderados
+                    </div>
+                    <button class="px-6 py-2 bg-accent text-black font-medium rounded-lg hover:bg-accent-light transition">
+                        <i class="fas fa-paper-plane mr-2"></i> Publicar
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary mt-16 border-t border-gray-800">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div>
+                    <div class="text-2xl font-bold font-heading mb-4">
+                        <span class="text-accent">FUT</span><span class="text-white">MONEY</span>
+                        <span class="text-sm font-normal text-text-secondary ml-2">NEWS</span>
+                    </div>
+                    <p class="text-text-secondary mb-6">O portal de notícias de futebol mais completo e atualizado. Notícias 24h, resultados ao vivo, mercado da bola e muito mais.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="#" class="text-text-secondary hover:text-accent"><i class="fab fa-telegram text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Links Rápidos</h4>
+                    <ul id="quick-links" class="space-y-2"></ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Categorias</h4>
+                    <ul id="categories" class="space-y-2"></ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-text-secondary mb-4">Receba as notícias mais quentes do futebol diretamente no seu e-mail.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Seu e-mail" class="flex-grow bg-primary border border-gray-800 rounded-l-lg p-3 text-text-primary focus:outline-none focus:border-accent">
+                        <button class="bg-accent text-black font-medium px-4 rounded-r-lg hover:bg-accent-light transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 text-xs text-text-secondary">
+                        <i class="fas fa-shield-alt mr-1"></i> Seus dados estão seguros conosco
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-text-secondary text-sm mb-4 md:mb-0">
+                        &copy; 2024 FutMoney News. Todos os direitos reservados.
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-text-secondary hover:text-accent text-sm">Política de Privacidade</a>
+                        <a href="#" class="text-text-secondary hover:text-accent text-sm">Termos de Uso</a>
+                        <a href="#" class="text-text-secondary hover:text-accent text-sm">Anuncie Conosco</a>
+                        <a href="#" class="text-text-secondary hover:text-accent text-sm">Contato</a>
+                    </div>
+                </div>
+                <div class="mt-4 text-center text-text-secondary text-xs">
+                    <i class="fas fa-globe mr-1"></i> Otimizado para SEO e Google AdSense | <i class="fas fa-bolt mr-1"></i> Carregamento ultrarrápido
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Infinite Scroll Loader -->
+    <div id="infiniteScrollLoader" class="infinite-scroll-loader fixed bottom-0 left-0 right-0 bg-accent text-black py-4 text-center font-medium">
+        <i class="fas fa-spinner fa-spin mr-2"></i> Carregando mais notícias...
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute top-20 right-4 w-80 bg-card-bg rounded-lg shadow-xl">
+            <div class="p-4 border-b border-gray-800">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold">Notificações</h3>
+                    <button id="closeNotifications" class="text-text-secondary hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="notification-list" class="p-2 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl">
+            <div class="bg-card-bg rounded-lg shadow-xl p-4">
+                <div class="relative">
+                    <input type="text" placeholder="Buscar notícias, times, jogadores..." class="w-full bg-primary border border-gray-800 rounded-lg p-4 pl-12 text-text-primary focus:outline-none focus:border-accent">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-text-secondary"></i>
+                    <button id="closeSearch" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="mt-4 text-text-secondary text-sm">
+                    <i class="fas fa-lightbulb mr-1"></i> Dica: Tente buscar por "Champions League", "Mercado da Bola" ou "Resultados"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA LAYER ====================
+        const navigationData = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Notícias", "href": "#news", "icon": "fas fa-newspaper" },
+            { "label": "Ao Vivo", "href": "#live", "icon": "fas fa-tv", "badge": "LIVE" },
+            { "label": "Mercado", "href": "#market", "icon": "fas fa-exchange-alt" },
+            { "label": "Tabelas", "href": "#tables", "icon": "fas fa-table" },
+            { "label": "Vídeos", "href": "#videos", "icon": "fas fa-play-circle" },
+            { "label": "Podcasts", "href": "#podcasts", "icon": "fas fa-podcast" },
+            { "label": "Mais", "href": "#more", "icon": "fas fa-ellipsis-h" }
+        ];
+
+        const sideFeaturedNews = [
+            { "title": "Brasileirão: Time líder sofre revés inesperado", "category": "Campeonato Brasileiro", "time": "Há 1 hora", "views": "8.2K", "image": "https://picsum.photos/400/300?random=3" },
+            { "title": "Lesão afasta craque por 3 meses", "category": "Lesões", "time": "Há 3 horas", "views": "12.5K", "image": "https://picsum.photos/400/300?random=4" },
+            { "title": "Contrato milionário é assinado", "category": "Contratos", "time": "Há 5 horas", "views": "9.7K", "image": "https://picsum.photos/400/300?random=5" }
+        ];
+
+        const latestNews = [
+            { "title": "Time anuncia novo técnico para temporada", "summary": "Clube da série A confirma contratação de treinador estrangeiro com passagem por times europeus.", "category": "Contratações", "time": "15 min", "views": "1.2K", "comments": "45", "readTime": "2 min", "image": "https://picsum.photos/400/300?random=6", "trending": true },
+            { "title": "Polêmica: Árbitro erra pênalti claro", "summary": "Lance polêmico no jogo decisivo gera revolta nas redes sociais e protesto oficial do clube.", "category": "Polêmicas", "time": "32 min", "views": "3.4K", "comments": "128", "readTime": "3 min", "image": "https://picsum.photos/400/300?random=7", "trending": true },
+            { "title": "Revelação do sub-20 é promovida", "summary": "Jovem de 17 anos impressiona na base e é integrado ao elenco principal para os próximos jogos.", "category": "Base", "time": "1 hora", "views": "2.1K", "comments": "67", "readTime": "4 min", "image": "https://picsum.photos/400/300?random=8", "trending": false },
+            { "title": "Estádio terá capacidade ampliada", "summary": "Reforma aprovada aumentará capacidade do estádio em 15 mil lugares para a próxima temporada.", "category": "Infraestrutura", "time": "2 horas", "views": "1.8K", "comments": "32", "readTime": "5 min", "image": "https://picsum.photos/400/300?random=9", "trending": false },
+            { "title": "Seleção convoca novos jogadores", "summary": "Técnico da seleção anuncia lista de convocados com três novidades para os amistosos.", "category": "Seleção", "time": "3 horas", "views": "4.5K", "comments": "89", "readTime": "3 min", "image": "https://picsum.photos/400/300?random=10", "trending": true }
+        ];
+
+        const transferMarket = [
+            { "player": "Neymar Jr", "from": "PSG", "to": "Al Hilal", "value": "€90M", "status": "Confirmado", "image": "https://picsum.photos/200?random=11" },
+            { "player": "Harry Kane", "from": "Tottenham", "to": "Bayern", "value": "€100M", "status": "Confirmado", "image": "https://picsum.photos/200?random=12" },
+            { "player": "Mbappé", "from": "PSG", "to": "Real Madrid", "value": "€180M", "status": "Negociação", "image": "https://picsum.photos/200?random=13" },
+            { "player": "Vini Jr", "from": "Real Madrid", "to": "PSG", "value": "€150M", "status": "Rumor", "image": "https://picsum.photos/200?random=14" }
+        ];
+
+        const liveScores = [
+            { "home": "Flamengo", "homeScore": "2", "away": "Palmeiras", "awayScore": "1", "minute": "78'", "status": "AO VIVO", "league": "Brasileirão" },
+            { "home": "Barcelona", "homeScore": "0", "away": "Real Madrid", "awayScore": "0", "minute": "45'", "status": "INTERVALO", "league": "La Liga" },
+            { "home": "Liverpool", "homeScore": "1", "away": "Man City", "awayScore": "1", "minute": "32'", "status": "AO VIVO", "league": "Premier League" },
+            { "home": "Bayern", "homeScore": "3", "away": "Dortmund", "awayScore": "0", "minute": "FT", "status": "FINAL", "league": "Bundesliga" }
+        ];
+
+        const trendingNews = [
+            { "title": "VAR muda resultado no último minuto", "views": "25.4K", "category": "Polêmica" },
+            { "title": "Jogador é flagrado em festa antes de jogo", "views": "18.7K", "category": "Escândalo" },
+            { "title": "Contrato secreto vaza na internet", "views": "22.1K", "category": "Vazamento" },
+            { "title": "Time rebaixado processa federação", "views": "15.3K", "category": "Justiça" },
+            { "title": "Torcida invade campo e causa cancelamento", "views": "30.8K", "category": "Confusão" }
+        ];
+
+        const topScorers = [
+            { "player": "Erling Haaland", "goals": "28", "team": "Man City", "image": "https://picsum.photos/40?random=15" },
+            { "player": "Harry Kane", "goals": "25", "team": "Bayern", "image": "https://picsum.photos/40?random=16" },
+            { "player": "Kylian Mbappé", "goals": "24", "team": "PSG", "image": "https://picsum.photos/40?random=17" },
+            { "player": "Lautaro Martínez", "goals": "21", "team": "Inter", "image": "https://picsum.photos/40?random=18" },
+            { "player": "Robert Lewandowski", "goals": "19", "team": "Barcelona", "image": "https://picsum.photos/40?random=19" }
+        ];
+
+        const controversies = [
+            { "title": "Árbitro é ameaçado após erro", "time": "Há 4 horas", "image": "https://picsum.photos/300/200?random=20" },
+            { "title": "Presidente xinga torcida", "time": "Há 6 horas", "image": "https://picsum.photos/300/200?random=21" },
+            { "title": "Doping em exame surpresa", "time": "Há 8 horas", "image": "https://picsum.photos/300/200?random=22" }
+        ];
+
+        const memes = [
+            { "title": "Goleiro viraliza com defesa impossível", "time": "Há 1 dia", "image": "https://picsum.photos/300/200?random=23" },
+            { "title": "Torcedor dorme no estádio vira meme", "time": "Há 2 dias", "image": "https://picsum.photos/300/200?random=24" },
+            { "title": "Comentário de narrador vira hit", "time": "Há 3 dias", "image": "https://picsum.photos/300/200?random=25" }
+        ];
+
+        const videos = [
+            { "title": "Gols da rodada", "views": "125K", "time": "8:42", "image": "https://picsum.photos/300/200?random=26" },
+            { "title": "Melhores defesas", "views": "89K", "time": "6:15", "image": "https://picsum.photos/300/200?random=27" },
+            { "title": "Entrevista exclusiva", "views": "210K", "time": "12:30", "image": "https://picsum.photos/300/200?random=28" }
+        ];
+
+        const quickLinks = [
+            { "label": "Sobre Nós", "href": "#about" },
+            { "label": "Anuncie Conosco", "href": "#advertise" },
+            { "label": "Trabalhe Conosco", "href": "#jobs" },
+            { "label": "Política Editorial", "href": "#editorial" },
+            { "label": "Mapa do Site", "href": "#sitemap" }
+        ];
+
+        const categories = [
+            { "label": "Campeonato Brasileiro", "count": "1.2K" },
+            { "label": "Champions League", "count": "890" },
+            { "label": "Copa do Mundo", "count": "450" },
+            { "label": "Mercado da Bola", "count": "2.1K" },
+            { "label": "Seleção Brasileira", "count": "780" }
+        ];
+
+        const notifications = [
+            { "text": "Nova notícia: Time anuncia contratação", "time": "Agora", "unread": true },
+            { "text": "Seu comentário recebeu 15 curtidas", "time": "Há 10 min", "unread": true },
+            { "text": "Jogo ao vivo começou: Flamengo x Palmeiras", "time": "Há 30 min", "unread": false },
+            { "text": "Transferência confirmada: Veja os detalhes", "time": "Há 2 horas", "unread": false }
+        ];
+
+        const comments = [
+            { "user": "Torcedor Fanático", "time": "Há 15 min", "text": "Finalmente uma análise decente desse jogo! O time jogou muito melhor no segundo tempo.", "likes": "42", "avatar": "T" },
+            { "user": "Analista Esportivo", "time": "Há 28 min", "text": "Discordo do ponto sobre o técnico. A mudança tática foi fundamental para o resultado.", "likes": "18", "avatar": "A" },
+            { "user": "Ex-Jogador", "time": "Há 45 min", "text": "Na minha época isso seria falta clara. O futebol está muito diferente hoje em dia.", "likes": "56", "avatar": "E" }
+        ];
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderNavigation(items) {
+            return items.map(item => {
+                const badge = item.badge ? `<span class="ml-2 px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">${item.badge}</span>` : "";
+                return `<li><a href="${item.href}" class="text-text-secondary hover:text-accent transition flex items-center"><i class="${item.icon} mr-2"></i> ${item.label}${badge}</a></li>`;
+            }).join("");
+        }
+
+        function renderSideFeatured(items) {
+            return items.map((item, index) => `
+                <div class="bg-card-bg rounded-lg overflow-hidden news-card">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center text-xs text-text-secondary mb-2">
+                            <span class="px-2 py-1 bg-gray-800 rounded">${item.category}</span>
+                            <span class="mx-2">•</span>
+                            <span>${item.time}</span>
+                        </div>
+                        <h4 class="font-bold mb-2 line-clamp-2">${item.title}</h4>
+                        <div class="flex items-center text-xs text-text-secondary">
+                            <i class="far fa-eye mr-1"></i> ${item.views} visualizações
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderLatestNews(items) {
+            return items.map(item => `
+                <article class="bg-card-bg rounded-xl overflow-hidden news-card p-4 md:p-0 md:flex">
+                    <div class="md:w-1/3">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-48 md:h-full object-cover rounded-lg">
+                    </div>
+                    <div class="md:w-2/3 md:pl-6 pt-4 md:pt-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center">
+                                <span class="px-3 py-1 bg-gray-800 text-text-secondary text-xs rounded-full">${item.category}</span>
+                                ${item.trending ? `<span class="ml-2 px-2 py-1 trending-badge text-xs rounded-full">VIRAL</span>` : ""}
+                            </div>
+                            <span class="text-text-secondary text-sm">${item.time}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">${item.title}</h3>
+                        <p class="text-text-secondary mb-4">${item.summary}</p>
+                        <div class="flex items-center justify-between text-sm text-text-secondary">
+                            <div class="flex items-center space-x-4">
+                                <span><i class="far fa-eye mr-1"></i> ${item.views}</span>
+                                <span><i class="far fa-comment mr-1"></i> ${item.comments}</span>
+                                <span><i class="far fa-clock mr-1"></i> ${item.readTime} de leitura</span>
+                            </div>
+                            <button class="text-accent hover:text-accent-light font-medium">Ler mais →</button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderTransferMarket(items) {
+            return items.map(item => `
+                <div class="bg-card-bg rounded-lg p-4 flex items-center">
+                    <img src="${item.image}" alt="${item.player}" class="w-16 h-16 rounded-full object-cover">
+                    <div class="ml-4 flex-grow">
+                        <div class="font-bold">${item.player}</div>
+                        <div class="text-sm text-text-secondary">${item.from} → ${item.to}</div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-accent font-bold">${item.value}</span>
+                            <span class="px-2 py-1 text-xs rounded ${item.status === 'Confirmado' ? 'bg-green-900 text-green-300' : item.status === 'Negociação' ? 'bg-yellow-900 text-yellow-300' : 'bg-gray-800 text-text-secondary'}">${item.status}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderLiveScores(items) {
+            return items.map(item => `
+                <div class="py-3 border-b border-gray-800 last:border-0">
+                    <div class="text-xs text-text-secondary mb-1">${item.league}</div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="font-medium w-24 truncate">${item.home}</div>
+                            <div class="mx-2 font-bold">${item.homeScore}</div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="font-bold mx-2">${item.awayScore}</div>
+                            <div class="font-medium w-24 truncate text-right">${item.away}</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-xs ${item.status === 'AO VIVO' ? 'text-red-500' : item.status === 'FINAL' ? 'text-text-secondary' : 'text-yellow-500'}">
+                            ${item.status === 'AO VIVO' ? `<i class="fas fa-circle mr-1"></i> ${item.minute}` : item.status}
+                        </span>
+                        <button class="text-xs text-accent hover:text-accent-light">Detalhes →</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderTrendingNews(items) {
+            return items.map((item, index) => `
+                <div class="py-3 border-b border-gray-800 last:border-0">
+                    <div class="flex items-start">
+                        <div class="text-2xl font-bold text-text-secondary mr-3">${index + 1}</div>
+                        <div>
+                            <div class="font-medium mb-1">${item.title}</div>
+                            <div class="flex items-center text-xs text-text-secondary">
+                                <span class="px-2 py-0.5 bg-gray-800 rounded mr-2">${item.category}</span>
+                                <span><i class="far fa-eye mr-1"></i> ${item.views}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderTopScorers(items) {
+            return items.map((item, index) => `
+                <div class="flex items-center py-3 border-b border-gray-800 last:border-0">
+                    <div class="text-lg font-bold mr-4">${index + 1}</div>
+                    <img src="${item.image}" alt="${item.player}" class="w-10 h-10 rounded-full object-cover">
+                    <div class="ml-3 flex-grow">
+                        <div class="font-medium">${item.player}</div>
+                        <div class="text-sm text-text-secondary">${item.team}</div>
+                    </div>
+                    <div class="text-xl font-bold text-accent">${item.goals}</div>
+                </div>
+            `).join("");
+        }
+
+        function renderNewsGrid(items, type) {
+            return items.map(item => `
+                <div class="bg-card-bg rounded-lg overflow-hidden news-card">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-text-secondary mb-2">${item.time}</div>
+                        <h4 class="font-bold mb-2 line-clamp-2">${item.title}</h4>
+                        <button class="text-accent hover:text-accent-light text-sm font-medium">Ler mais →</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderVideos(items) {
+            return items.map(item => `
+                <div class="bg-card-bg rounded-lg overflow-hidden news-card video-thumbnail">
+                    <div class="relative">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-40 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center play-button transition">
+                                <i class="fas fa-play text-black"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
+                            ${item.time}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold mb-2 line-clamp-2">${item.title}</h4>
+                        <div class="text-xs text-text-secondary">
+                            <i class="far fa-eye mr-1"></i> ${item.views} visualizações
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderQuickLinks(items) {
+            return items.map(item => `<li><a href="${item.href}" class="text-text-secondary hover:text-accent transition">${item.label}</a></li>`).join("");
+        }
+
+        function renderCategories(items) {
+            return items.map(item => `<li><a href="#" class="text-text-secondary hover:text-accent transition flex justify-between"><span>${item.label}</span> <span class="text-text-secondary">${item.count}</span></a></li>`).join("");
+        }
+
+        function renderNotifications(items) {
+            return items.map(item => `
+                <div class="p-3 border-b border-gray-800 ${item.unread ? 'bg-gray-900' : ''}">
+                    <div class="font-medium text-sm">${item.text}</div>
+                    <div class="text-xs text-text-secondary mt-1">${item.time}</div>
+                </div>
+            `).join("");
+        }
+
+        function renderComments(items) {
+            return items.map(item => `
+                <div class="py-4 border-b border-gray-800">
+                    <div class="flex">
+                        <div class="comment-avatar mr-3">
+                            <span class="font-bold">${item.avatar}</span>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center mb-2">
+                                <div>
+                                    <span class="font-bold">${item.user}</span>
+                                    <span class="text-text-secondary text-sm ml-2">${item.time}</span>
+                                </div>
+                                <button class="text-text-secondary hover:text-accent">
+                                    <i class="far fa-thumbs-up"></i> ${item.likes}
+                                </button>
+                            </div>
+                            <p class="text-text-primary">${item.text}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render all sections
+            document.getElementById('main-nav').innerHTML = renderNavigation(navigationData);
+            document.getElementById('mobile-nav').innerHTML = renderNavigation(navigationData);
+            document.getElementById('side-featured-news').innerHTML = renderSideFeatured(sideFeaturedNews);
+            document.getElementById('latest-news').innerHTML = renderLatestNews(latestNews);
+            document.getElementById('transfer-market').innerHTML = renderTransferMarket(transferMarket);
+            document.getElementById('live-scores').innerHTML = renderLiveScores(liveScores);
+            document.getElementById('trending-news').innerHTML = renderTrendingNews(trendingNews);
+            document.getElementById('top-scorers').innerHTML = renderTopScorers(topScorers);
+            document.getElementById('controversies').innerHTML = renderNewsGrid(controversies, 'controversies');
+            document.getElementById('memes').innerHTML = renderNewsGrid(memes, 'memes');
+            document.getElementById('videos').innerHTML = renderVideos(videos);
+            document.getElementById('quick-links').innerHTML = renderQuickLinks(quickLinks);
+            document.getElementById('categories').innerHTML = renderCategories(categories);
+            document.getElementById('notification-list').innerHTML = renderNotifications(notifications);
+            document.getElementById('comments-section').innerHTML = renderComments(comments);
+
+            // ==================== EVENT HANDLERS ====================
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+            });
+
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+
+            // Notifications
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationModal = document.getElementById('notificationModal');
+            const closeNotifications = document.getElementById('closeNotifications');
+
+            notificationBtn.addEventListener('click', () => {
+                notificationModal.classList.remove('hidden');
+            });
+
+            closeNotifications.addEventListener('click', () => {
+                notificationModal.classList.add('hidden');
+            });
+
+            // Search
+            const searchBtn = document.getElementById('searchBtn');
+            const searchModal = document.getElementById('searchModal');
+            const closeSearch = document.getElementById('closeSearch');
+
+            searchBtn.addEventListener('click', () => {
+                searchModal.classList.remove('hidden');
+            });
+
+            closeSearch.addEventListener('click', () => {
+                searchModal.classList.add('hidden');
+            });
+
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', () => {
+                const icon = themeToggle.querySelector('i');
+                if (icon.classList.contains('fa-moon')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    document.body.classList.add('bg-white', 'text-gray-900');
+                    document.body.classList.remove('bg-primary', 'text-text-primary');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    document.body.classList.remove('bg-white', 'text-gray-900');
+                    document.body.classList.add('bg-primary', 'text-text-primary');
+                }
+            });
+
+            // Load more news
+            const loadMoreBtn = document.getElementById('loadMoreNews');
+            const infiniteLoader = document.getElementById('infiniteScrollLoader');
+            
+            loadMoreBtn.addEventListener('click', function() {
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Carregando...';
+                infiniteLoader.classList.add('active');
+                
+                // Simulate loading
+                setTimeout(() => {
+                    // Add more news items
+                    const newNews = [
+                        { "title": "Novo estádio será inaugurado em 2024", "summary": "Arena moderna com capacidade para 50 mil pessoas será aberta no próximo ano.", "category": "Infraestrutura", "time": "4 horas", "views": "2.3K", "comments": "54", "readTime": "4 min", "image": "https://picsum.photos/400/300?random=29", "trending": false },
+                        { "title": "Jogador renova contrato até 2026", "summary": "Craque do time assina renovação e afasta rumores de transferência.", "category": "Contratos", "time": "5 horas", "views": "3.1K", "comments": "72", "readTime": "3 min", "image": "https://picsum.photos/400/300?random=30", "trending": true }
+                    ];
+                    
+                    const latestNewsContainer = document.getElementById('latest-news');
+                    latestNewsContainer.innerHTML += renderLatestNews(newNews);
+                    
+                    this.disabled = false;
+                    this.innerHTML = '<i class="fas fa-sync-alt mr-2"></i> Carregar mais notícias';
+                    infiniteLoader.classList.remove('active');
+                    
+                    // Show success message
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'mt-4 p-3 bg-green-900 text-green-300 rounded-lg text-sm';
+                    successMsg.innerHTML = '<i class="fas fa-check-circle mr-2"></i> 2 novas notícias carregadas com sucesso!';
+                    this.parentNode.insertBefore(successMsg, this);
+                    
+                    setTimeout(() => successMsg.remove(), 3000);
+                }, 1500);
+            });
+
+            // Reading progress
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('readingProgress').style.width = scrolled + '%';
+            });
+
+            // Share buttons
+            document.querySelectorAll('.share-buttons button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const platform = this.querySelector('i').className.split(' ')[1].split('-')[2];
+                    const platforms = {
+                        'facebook': 'Facebook',
+                        'twitter': 'X (Twitter)',
+                        'whatsapp': 'WhatsApp',
+                        'instagram': 'Instagram'
+                    };
+                    
+                    alert(`Compartilhando no ${platforms[platform]}! (Funcionalidade de integração com API)`);
+                });
+            });
+
+            // Close modals when clicking outside
+            [notificationModal, searchModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Infinite scroll simulation
+            let page = 1;
+            window.addEventListener('scroll', () => {
+                const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+                
+                if (scrollTop + clientHeight >= scrollHeight - 100 && page < 3) {
+                    infiniteLoader.classList.add('active');
+                    
+                    setTimeout(() => {
+                        page++;
+                        // Simulate loading more content
+                        const extraContent = document.createElement('div');
+                        extraContent.className = 'mt-8 p-6 bg-card-bg rounded-xl';
+                        extraContent.innerHTML = `
+                            <h3 class="text-xl font-bold mb-4">Conteúdo adicional carregado (Página ${page})</h3>
+                            <p class="text-text-secondary">Mais notícias e análises carregadas automaticamente para melhor experiência de leitura contínua.</p>
+                        `;
+                        document.querySelector('main').appendChild(extraContent);
+                        infiniteLoader.classList.remove('active');
+                    }, 1000);
+                }
+            });
+
+            // Simulate view count updates
+            setInterval(() => {
+                const viewElements = document.querySelectorAll('[data-views]');
+                viewElements.forEach(el => {
+                    const current = parseInt(el.textContent.replace(/[^0-9]/g, ''));
+                    const increment = Math.floor(Math.random() * 10) + 1;
+                    el.textContent = (current + increment).toLocaleString() + ' visualizações';
+                });
+            }, 30000);
+
+            // Initialize tooltips
+            document.querySelectorAll('[title]').forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    // Simple tooltip implementation
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'fixed bg-black text-white text-xs px-2 py-1 rounded z-50';
+                    tooltip.textContent = this.getAttribute('title');
+                    tooltip.id = 'tooltip';
+                    document.body.appendChild(tooltip);
+                    
+                    const rect = this.getBoundingClientRect();
+                    tooltip.style.left = (rect.left + rect.width/2 - tooltip.offsetWidth/2) + 'px';
+                    tooltip.style.top = (rect.top - 30) + 'px';
+                });
+                
+                el.addEventListener('mouseleave', function() {
+                    const tooltip = document.getElementById('tooltip');
+                    if (tooltip) tooltip.remove();
+                });
+            });
+
+            // Simulate live score updates
+            setInterval(() => {
+                const liveGames = document.querySelectorAll('[data-live-game]');
+                liveGames.forEach(game => {
+                    const scoreElement = game.querySelector('.score');
+                    if (scoreElement) {
+                        const scores = scoreElement.textContent.split('-').map(s => parseInt(s.trim()));
+                        // Randomly update scores for live games
+                        if (Math.random() > 0.7) {
+                            scores[Math.floor(Math.random() * 2)] += 1;
+                            scoreElement.textContent = scores.join(' - ');
+                            scoreElement.classList.add('text-accent');
+                            setTimeout(() => scoreElement.classList.remove('text-accent'), 1000);
+                        }
+                    }
+                });
+            }, 10000);
+
+            // Add schema markup for SEO
+            const schemaScript = document.createElement('script');
+            schemaScript.type = 'application/ld+json';
+            schemaScript.textContent = JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "NewsArticle",
+                "headline": "FutMoney News - Portal Completo de Notícias de Futebol",
+                "description": "Notícias de futebol atualizadas 24h, resultados ao vivo, mercado da bola, análises e muito mais.",
+                "image": "https://picsum.photos/1200/630?random=1",
+                "datePublished": new Date().toISOString(),
+                "dateModified": new Date().toISOString(),
+                "author": {
+                    "@type": "Organization",
+                    "name": "FutMoney News"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "FutMoney News",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://picsum.photos/100?random=100"
+                    }
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://futmoneynews.com"
+                }
+            });
+            document.head.appendChild(schemaScript);
+        });
+
+        // ==================== PERFORMANCE OPTIMIZATION ====================
+        // Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img.lazy').forEach(img => imageObserver.observe(img));
+        }
+
+        // Service worker registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        // Preload critical resources
+        const preloadLinks = [
+            'https://picsum.photos/800/500?random=2',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css'
+        ];
+
+        preloadLinks.forEach(href => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.href = href;
+            link.as = href.includes('.css') ? 'style' : 'image';
+            document.head.appendChild(link);
+        });
+    </script>
+</body>
+</html>
